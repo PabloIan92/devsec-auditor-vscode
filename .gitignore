@@ -1,0 +1,5 @@
+node_modules/
+*.vsix
+.DS_Store
+devsec-audit-report.md
+devsec-audit-report.json

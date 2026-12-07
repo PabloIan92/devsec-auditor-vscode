@@ -1,0 +1,107 @@
+{
+  "name": "devsec-auditor-vscode",
+  "displayName": "DevSec Auditor: Supabase RLS & n8n Reliability",
+  "description": "Real-time inline diagnostics, status-bar security score, and 1-click Quick Fixes for Supabase SQL migrations, leaked keys, and n8n workflow JSON files.",
+  "version": "1.0.0",
+  "publisher": "pabloian92",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://github.com/PabloIan92/devsec-auditor-vscode#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PabloIan92/devsec-auditor-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/PabloIan92/devsec-auditor-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "supabase",
+    "rls",
+    "postgresql",
+    "sql",
+    "n8n",
+    "workflow",
+    "security",
+    "devsecops",
+    "cursor",
+    "windsurf",
+    "mcp"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:sql",
+    "onLanguage:json",
+    "onLanguage:jsonc",
+    "onLanguage:typescript",
+    "onLanguage:typescriptreact",
+    "onLanguage:javascript",
+    "onLanguage:javascriptreact",
+    "onLanguage:dotenv",
+    "onCommand:devsecAuditor.auditCurrentFile",
+    "onCommand:devsecAuditor.auditWorkspace",
+    "onCommand:devsecAuditor.applyWorkspaceQuickFixes",
+    "onCommand:devsecAuditor.activateProLicense",
+    "onCommand:devsecAuditor.copyApifyMcpConfig"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "devsecAuditor.auditCurrentFile",
+        "title": "DevSec Auditor: Audit Current File"
+      },
+      {
+        "command": "devsecAuditor.auditWorkspace",
+        "title": "DevSec Auditor: Audit Entire Workspace (Pro)"
+      },
+      {
+        "command": "devsecAuditor.applyWorkspaceQuickFixes",
+        "title": "DevSec Auditor: Apply Bulk Quick-Fix Patches (Pro)"
+      },
+      {
+        "command": "devsecAuditor.activateProLicense",
+        "title": "DevSec Auditor: Activate Pro License Key"
+      },
+      {
+        "command": "devsecAuditor.copyApifyMcpConfig",
+        "title": "DevSec Auditor: Copy Apify MCP Config"
+      }
+    ],
+    "configuration": {
+      "title": "DevSec Auditor",
+      "properties": {
+        "devsecAuditor.enableRealTime": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run DevSec Auditor inline diagnostics automatically as files are opened or edited."
+        },
+        "devsecAuditor.auditOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Re-run DevSec Auditor diagnostics whenever a supported file is saved."
+        },
+        "devsecAuditor.maxFileSizeKb": {
+          "type": "number",
+          "default": 512,
+          "description": "Maximum file size in kilobytes to inspect in real time."
+        },
+        "devsecAuditor.gumroadProductPermalink": {
+          "type": "string",
+          "default": "dtczmd",
+          "description": "Gumroad product permalink used to validate DevSec Auditor Pro license keys."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}
